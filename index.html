@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,121 +6,254 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aashir FF Store</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#101014;color:white;
- font-family:Arial,sans-serif;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090611;color:white;font-family:Arial,sans-serif}
+:root{--p:#a100ff;--g:#ffbf00}
 header{
- background:#1c1c24;padding:22px;
- text-align:center;border-bottom:3px solid #ff7900;
+ background:#100a1b;padding:18px 5%;
+ display:flex;justify-content:space-between;align-items:center;
+ border-bottom:2px solid var(--p);flex-wrap:wrap;gap:12px
 }
-header h1{color:#ff7900}
-.hero{text-align:center;padding:35px 10px}
-.hero h2{color:#ff7900;font-size:30px}
-.container{max-width:850px;margin:auto;padding:15px}
-input{
- width:100%;padding:15px;margin:10px 0;
- border-radius:8px;border:1px solid #555;
- background:#24242d;color:white;font-size:16px;
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:var(--g)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{
+ color:white;text-decoration:none;padding:10px;
+ border-radius:8px;background:#251337;font-size:13px
 }
-.packages{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:15px;margin:20px 0;
+nav a:hover{background:var(--p)}
+.hero{text-align:center;padding:55px 15px}
+.hero h1{font-size:clamp(32px,7vw,55px);text-shadow:0 0 20px var(--p)}
+.hero span{color:var(--g)}
+.hero p{color:#cbbbdc;margin-top:15px}
+.container{max-width:950px;margin:auto;padding:15px}
+.panel{
+ background:#170f24;border:1px solid #7820b5;
+ border-radius:16px;padding:23px;margin-bottom:25px;
+ box-shadow:0 0 20px #7600aa22
 }
-.package{
- background:#22222b;border:2px solid #444;
- border-radius:12px;padding:20px;text-align:center;
- cursor:pointer;
+h2{margin-bottom:18px}
+h2 span{color:var(--g)}
+input,select,textarea{
+ width:100%;padding:14px;margin:9px 0;
+ border:1px solid #7735a6;border-radius:9px;
+ background:#0c0814;color:white;font-size:15px
 }
-.package:hover,.selected{
- border-color:#ff7900;background:#342318;
-}
-.package h3{color:#ff7900}
+textarea{min-height:85px;resize:vertical}
 button{
- width:100%;padding:16px;background:#ff7900;
- color:white;border:0;border-radius:9px;
- font-size:17px;font-weight:bold;cursor:pointer;
+ cursor:pointer;border:0;border-radius:9px;
+ padding:14px;font-size:15px;font-weight:bold
 }
-footer{text-align:center;padding:25px;color:#999}
+.btn{width:100%;background:linear-gradient(90deg,#a100ff,#6500b5);color:white}
+.btn-green{width:100%;background:#00bb55;color:white;margin-top:12px}
+.packages,.cards{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:12px
+}
+.package,.account-card{
+ background:#0d0915;border:2px solid #542279;
+ border-radius:12px;padding:18px 8px;text-align:center;
+ cursor:pointer
+}
+.package.selected{border-color:var(--g);background:#33200d}
+.package h3{color:var(--g);margin:10px 0}
+.package p{font-weight:bold}
+.diamond{font-size:32px}
+.tabs{display:flex;gap:10px;margin-bottom:20px}
+.tab{
+ flex:1;background:#251337;color:white;
+ border:1px solid var(--p)
+}
+.tab.active{background:var(--p)}
+.hidden{display:none}
+.account-card{cursor:default}
+.account-card h3{color:var(--g);margin:8px}
+.note{color:#c7b8d2;font-size:13px;line-height:1.6}
+footer{
+ text-align:center;padding:30px 15px;
+ color:#aaa;border-top:1px solid #63268d
+}
+footer strong{color:var(--g)}
+@media(max-width:600px){
+ .packages,.cards{grid-template-columns:repeat(2,1fr)}
+ header{justify-content:center}
+ nav{justify-content:center}
+ .panel{padding:16px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<h1>🔥 AASHIR FF STORE</h1>
-<p>Free Fire Diamonds Top Up</p>
+ <div class="logo">👑 AASHIR <span>FF STORE</span></div>
+ <nav>
+  <a href="#diamonds">💎 Diamonds</a>
+  <a href="#accounts">🎮 Buy IDs</a>
+  <a href="#sell">💰 Sell ID</a>
+ </nav>
 </header>
 
-<div class="hero">
-<h2>BUY DIAMONDS 💎</h2>
-<p>Fast and Easy Top Up Service</p>
-</div>
+<section class="hero">
+ <div style="font-size:45px">💎 👑 🎮</div>
+ <h1>AASHIR <span>FF STORE</span></h1>
+ <p>Free Fire Diamonds & ID Marketplace</p>
+ <p>⚡ Fast • Easy • Affordable</p>
+</section>
 
-<div class="container">
-<h3>Enter Your Free Fire UID</h3>
-<input id="uid" placeholder="Enter Player UID">
+<main class="container">
 
-<h3>Select Your Package</h3>
-<div class="packages">
+<!-- DIAMOND TOP UP -->
+<section class="panel" id="diamonds">
+ <h2>💎 Buy <span>Diamonds</span></h2>
+ <label>Enter Free Fire UID</label>
+ <input id="uid" placeholder="Enter Player UID">
 
-<div class="package" onclick="choose(this,'100 Diamonds','250')">
-<h3>💎 100</h3><p>Rs. 250</p>
-</div>
+ <h3 style="margin:15px 0">Select Package</h3>
+ <div class="packages">
+  <div class="package" onclick="choose(this,'100 Diamonds','250')">
+   <div class="diamond">💎</div><h3>100</h3><p>Rs. 250</p>
+  </div>
+  <div class="package" onclick="choose(this,'210 Diamonds','500')">
+   <div class="diamond">💎</div><h3>210</h3><p>Rs. 500</p>
+  </div>
+  <div class="package" onclick="choose(this,'530 Diamonds','1200')">
+   <div class="diamond">💎</div><h3>530</h3><p>Rs. 1200</p>
+  </div>
+  <div class="package" onclick="choose(this,'1080 Diamonds','2300')">
+   <div class="diamond">💎</div><h3>1080</h3><p>Rs. 2300</p>
+  </div>
+ </div>
+ <button class="btn-green" onclick="diamondOrder()">ORDER DIAMONDS ON WHATSAPP</button>
+</section>
 
-<div class="package" onclick="choose(this,'210 Diamonds','500')">
-<h3>💎 210</h3><p>Rs. 500</p>
-</div>
+<!-- BUY FREE FIRE IDS -->
+<section class="panel" id="accounts">
+ <h2>🎮 Buy Free Fire <span>IDs</span></h2>
+ <p class="note">Looking for a Free Fire account? Send your requirements to our WhatsApp.</p>
 
-<div class="package" onclick="choose(this,'530 Diamonds','1200')">
-<h3>💎 530</h3><p>Rs. 1200</p>
-</div>
+ <div class="cards" style="margin:18px 0">
+  <div class="account-card">
+   <div style="font-size:35px">🏆</div>
+   <h3>High Level ID</h3>
+   <p class="note">Ask for available accounts</p>
+  </div>
+  <div class="account-card">
+   <div style="font-size:35px">👑</div>
+   <h3>Rare Items ID</h3>
+   <p class="note">Ask for available accounts</p>
+  </div>
+  <div class="account-card">
+   <div style="font-size:35px">🔥</div>
+   <h3>Pro Rank ID</h3>
+   <p class="note">Ask for available accounts</p>
+  </div>
+  <div class="account-card">
+   <div style="font-size:35px">💎</div>
+   <h3>Budget ID</h3>
+   <p class="note">Ask for available accounts</p>
+  </div>
+ </div>
 
-<div class="package" onclick="choose(this,'1080 Diamonds','2300')">
-<h3>💎 1080</h3><p>Rs. 2300</p>
-</div>
+ <h3 style="margin-bottom:12px">Your Buying Requirements</h3>
+ <input id="buyRank" placeholder="Required level / rank">
+ <input id="buyBudget" type="number" placeholder="Your budget in PKR">
+ <textarea id="buyDetails" placeholder="What items or features do you want?"></textarea>
+ <button class="btn" onclick="buyID()">🔍 FIND ID ON WHATSAPP</button>
+</section>
 
-</div>
+<!-- SELL FREE FIRE ID -->
+<section class="panel" id="sell">
+ <h2>💰 Sell Your <span>Free Fire ID</span></h2>
+ <p class="note">Want to sell your account? Submit its details and your asking price.</p>
 
-<button onclick="order()">ORDER ON WHATSAPP</button>
-</div>
+ <input id="sellerName" placeholder="Your name">
+ <input id="sellerUID" placeholder="Free Fire UID">
+ <input id="sellerLevel" placeholder="Account level">
+ <input id="sellerRank" placeholder="Current rank">
+ <input id="sellerPrice" type="number" placeholder="Your asking price (PKR)">
+ <textarea id="sellerDetails" placeholder="Account details, rare items, skins, etc."></textarea>
+
+ <p class="note">Never submit your password, OTP or recovery codes.</p>
+ <button class="btn-green" onclick="sellID()">💰 SUBMIT ID FOR SALE</button>
+</section>
+
+<section class="panel">
+ <h2>⭐ Why Choose <span>Aashir FF Store?</span></h2>
+ <p style="line-height:2">
+ 💎 Diamond Top Up Inquiries<br>
+ 🎮 Free Fire ID Buying Inquiries<br>
+ 💰 Free Fire ID Selling Inquiries<br>
+ 📱 Direct WhatsApp Support
+ </p>
+</section>
+
+</main>
 
 <footer>
-<p>© 2026 Aashir FF Store</p>
-<p>Independent top-up store. Not affiliated with Garena.</p>
+ <h2>👑 AASHIR <strong>FF STORE</strong></h2>
+ <p>Contact: 03712630998</p>
+ <p>© 2026 Aashir FF Store</p>
+ <p class="note">Independent store. Not affiliated with Garena.</p>
 </footer>
 
 <script>
-let pack='';
-let price='';
+const phone="923712630998";
+let selectedPack="";
+let selectedPrice="";
 
-function choose(el,name,cost){
- document.querySelectorAll('.package').forEach(x=>x.classList.remove('selected'));
- el.classList.add('selected');
- pack=name;
- price=cost;
+function sendWhatsApp(message){
+ const url="https://wa.me/"+phone+"?text="+encodeURIComponent(message);
+ window.open(url,"_blank");
 }
 
-function order(){
- let uid=document.getElementById('uid').value.trim();
+function choose(el,name,price){
+ document.querySelectorAll(".package").forEach(x=>x.classList.remove("selected"));
+ el.classList.add("selected");
+ selectedPack=name;
+ selectedPrice=price;
+}
 
- if(!uid || !pack){
-  alert('Please enter UID and select package!');
+function diamondOrder(){
+ const uid=document.getElementById("uid").value.trim();
+ if(!uid || !selectedPack){
+  alert("Please enter UID and select a package");
+  return;
+ }
+ sendWhatsApp("DIAMOND ORDER\nUID: "+uid+
+ "\nPackage: "+selectedPack+"\nPrice: Rs. "+selectedPrice);
+}
+
+function buyID(){
+ const rank=document.getElementById("buyRank").value.trim();
+ const budget=document.getElementById("buyBudget").value.trim();
+ const details=document.getElementById("buyDetails").value.trim();
+ if(!budget){
+  alert("Please enter your budget");
+  return;
+ }
+ sendWhatsApp("FREE FIRE ID BUYING REQUEST\nRequired rank/level: "+
+ (rank||"Not specified")+"\nBudget: Rs. "+budget+
+ "\nRequirements: "+(details||"Not specified"));
+}
+
+function sellID(){
+ const name=document.getElementById("sellerName").value.trim();
+ const uid=document.getElementById("sellerUID").value.trim();
+ const level=document.getElementById("sellerLevel").value.trim();
+ const rank=document.getElementById("sellerRank").value.trim();
+ const price=document.getElementById("sellerPrice").value.trim();
+ const details=document.getElementById("sellerDetails").value.trim();
+
+ if(!name || !uid || !price){
+  alert("Please enter your name, UID and asking price");
   return;
  }
 
- // APNA WHATSAPP NUMBER LIKHO
- let phone='923712630998';
-
- let msg=`Free Fire Order
-UID: ${uid}
-Package: ${pack}
-Price: Rs. ${price}`;
-
- window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');
+ sendWhatsApp("FREE FIRE ID SELLING REQUEST\nName: "+name+
+ "\nUID: "+uid+"\nLevel: "+(level||"Not specified")+
+ "\nRank: "+(rank||"Not specified")+
+ "\nAsking Price: Rs. "+price+
+ "\nDetails: "+(details||"Not specified"));
 }
 </script>
-
 </body>
 </html>
